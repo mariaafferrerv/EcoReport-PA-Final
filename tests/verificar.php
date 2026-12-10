@@ -12,7 +12,7 @@ foreach ($files as $file) {
     passthru($command, $status);
     if ($status !== 0) $failed++;
 }
-$required = ['.env.example','.htaccess','config/.htaccess','config/env.php','config/connection.php','tests/entorno.php','frontend/pages/usuario/perfil.php','frontend/pages/usuario/reportes.php','frontend/pages/admin/usuarios.php','frontend/pages/reports/foto.php','frontend/storage/reportes/.htaccess','frontend/css/mapa.css','frontend/css/informacion.css','database/mejoras.sql','database/instalacion.sql','frontend/data/panama.geojson','frontend/pages/shared/security.php','frontend/pages/shared/moderation.php','tests/unitarias.php','tests/integracion.php'];
+$required = ['.env','.htaccess','config/.htaccess','config/env.php','config/connection.php','tests/entorno.php','frontend/pages/usuario/perfil.php','frontend/pages/usuario/reportes.php','frontend/pages/admin/usuarios.php','frontend/pages/reports/foto.php','frontend/storage/reportes/.htaccess','frontend/css/mapa.css','frontend/css/informacion.css','database/mejoras.sql','database/instalacion.sql','frontend/data/panama.geojson','frontend/pages/shared/security.php','frontend/pages/shared/moderation.php','tests/unitarias.php','tests/integracion.php'];
 foreach ($required as $path) {
     if (!is_file($root . '/' . $path)) { echo "Falta: $path\n"; $failed++; }
 }

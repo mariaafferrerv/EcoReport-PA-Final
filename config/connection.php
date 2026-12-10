@@ -3,13 +3,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/env.php';
 $envPath = dirname(__DIR__) . '/.env';
+$localEnvPath = dirname(__DIR__) . '/.env.local';
 
 try {
     // Compatibilidad con instalaciones anteriores, sin reemplazar su archivo local.
-    if (!file_exists($envPath) && !ecoHasDbEnvironment() && is_file(__DIR__ . '/database.php')) {
+    if (!file_exists($envPath) && !file_exists($localEnvPath) && !ecoHasDbEnvironment() && is_file(__DIR__ . '/database.php')) {
         require __DIR__ . '/database.php';
     } else {
-        $settings = ecoDbSettings($envPath);
+        $settings = ecoDbSettings($envPath, $localEnvPath);
         $dsn = 'mysql:host=' . $settings['ECOREPORT_DB_HOST']
             . ';port=' . $settings['ECOREPORT_DB_PORT']
             . ';dbname=' . $settings['ECOREPORT_DB_NAME'] . ';charset=utf8mb4';

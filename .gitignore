@@ -4,10 +4,11 @@
 Thumbs.db
 *.log
 
-# Archivos de configuración sensibles
+# Configuración compartida sin secretos: solo el .env de la raíz.
 .env
+!/.env
+# Configuración privada de cada instalación, incluido .env.local.
 .env.*
-!.env.example
 
 # Fotografías subidas por los usuarios
 storage/uploads/*

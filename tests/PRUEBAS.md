@@ -61,7 +61,7 @@ La resolución de incidentes está fuera de alcance. El contorno geográfico es 
 
 | ID | Prueba | Resultado esperado |
 |---|---|---|
-| P42 | Copiar .env.example a .env e iniciar sesión con MySQL activo | Se utiliza la configuración de .env. |
-| P43 | Solicitar .env y .env.example por HTTP | Apache devuelve 403 o 404, nunca el contenido. |
-| P44 | Verificar Git con .env presente | El archivo local está ignorado; solo se comparte .env.example. |
+| P42 | Clonar el proyecto e iniciar sesión con MySQL activo | Se utiliza el .env compartido sin copiar plantillas. |
+| P43 | Solicitar .env y .env.local por HTTP | Apache devuelve 403 o 404, nunca el contenido. |
+| P44 | Verificar Git con .env.local presente | El archivo privado está ignorado; solo se comparte el .env con valores locales sin secretos. |
 | P45 | Ejecutar tests/entorno.php | Las pruebas sintéticas del lector y de precedencia son satisfactorias. |

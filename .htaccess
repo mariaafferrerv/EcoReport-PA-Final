@@ -1,4 +1,4 @@
-# Nunca servir archivos dotenv por HTTP, incluido el ejemplo.
+# Nunca servir archivos dotenv por HTTP, incluidos los ajustes privados.
 <FilesMatch "(?i)^\.env(?:\..*)?$">
     Require all denied
 </FilesMatch>

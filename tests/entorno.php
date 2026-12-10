@@ -17,6 +17,7 @@ foreach (ecoDbDefaults() as $key => $unused) {
 }
 $tmp = tempnam(sys_get_temp_dir(), 'eco_env_');
 if ($tmp === false) exit(1);
+$local = $tmp . '.local';
 try {
     file_put_contents($tmp, "\xEF\xBB\xBF" . "# Configuración sintética\r\n"
         . "ECOREPORT_DB_HOST=127.0.0.1\r\nECOREPORT_DB_PORT=3307\r\n"
@@ -49,10 +50,21 @@ try {
         try { ecoDbSettings($tmp); } catch (RuntimeException $e) { $rejected = true; }
         envCheck($rejected, $label);
     }
+    file_put_contents($tmp, "ECOREPORT_DB_HOST=localhost\nECOREPORT_DB_NAME=ecoreport\nECOREPORT_DB_PASSWORD=\n");
+    file_put_contents($local, "ECOREPORT_DB_PORT=3307\nECOREPORT_DB_PASSWORD='clave-sintetica'\n");
+    $merged = ecoDbSettings($tmp, $local);
+    envCheck($merged['ECOREPORT_DB_PASSWORD'] === 'clave-sintetica', 'El archivo local prevalece sobre .env compartido');
+    envCheck($merged['ECOREPORT_DB_NAME'] === 'ecoreport' && $merged['ECOREPORT_DB_PORT'] === '3307', 'Se combinan configuraciones compartida y local');
+    putenv('ECOREPORT_DB_PORT=3308');
+    envCheck(ecoDbSettings($tmp, $local)['ECOREPORT_DB_PORT'] === '3308', 'El entorno prevalece sobre los dos archivos');
+    putenv('ECOREPORT_DB_PORT');
+    unlink($local);
+    envCheck(ecoDbSettings($tmp, $local)['ECOREPORT_DB_PORT'] === '3306', 'Archivo local opcional');
     unlink($tmp);
     envCheck(ecoDbSettings($tmp) === ecoDbDefaults(), 'Sin archivo usa valores predeterminados');
 } finally {
     if (is_file($tmp)) unlink($tmp);
+    if (is_file($local)) unlink($local);
     foreach ($old as $key => $value) putenv($value === false ? $key : $key . '=' . $value);
 }
 echo "Entorno: $ok correctas, $failed fallidas." . PHP_EOL;

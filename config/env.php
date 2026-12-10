@@ -63,10 +63,13 @@ function ecoHasDbEnvironment(): bool
     return false;
 }
 
-/** Variables reales del servidor > .env > valores de XAMPP. */
-function ecoDbSettings(string $path): array
+/** Variables del servidor > .env.local > .env > valores de XAMPP. */
+function ecoDbSettings(string $path, ?string $localPath = null): array
 {
     $fromFile = ecoReadEnv($path);
+    if ($localPath !== null) {
+        $fromFile = array_replace($fromFile, ecoReadEnv($localPath));
+    }
     $settings = ecoDbDefaults();
     foreach ($settings as $key => $default) {
         $external = getenv($key);
