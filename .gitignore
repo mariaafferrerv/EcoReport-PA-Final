@@ -1,0 +1,25 @@
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Archivos de configuración sensibles
+.env
+.env.*
+!.env.example
+
+# Fotografías subidas por los usuarios
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# Registros del sistema
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Configuración de base de datos
+config/database.php
+
+# Evidencias generadas localmente; se sirven mediante reports/foto.php
+frontend/storage/reportes/*
+!frontend/storage/reportes/.htaccess

@@ -1,0 +1,40 @@
+/* Navegación común: el contenido institucional no cambia al iniciar sesión. */
+.eco-header { z-index:1000; overflow:visible; }
+.eco-header.info-header { position:relative; }
+.header-inner { position:relative; z-index:1; }
+.eco-header .eco-navigation { display:flex; align-items:center; justify-content:flex-end; gap:12px 25px; flex-wrap:wrap; position:relative; z-index:3; min-width:0; flex-shrink:1; }
+.eco-header .eco-navigation > .eco-nav-link { color:#fff; font-size:14px; font-weight:700; text-decoration:none; padding:9px 0; white-space:nowrap; }
+.eco-header .eco-navigation > .eco-nav-link:hover,
+.eco-header .eco-navigation > .eco-nav-link[aria-current="page"] { opacity:1; text-decoration:underline; text-decoration-color:#f4d35e; text-underline-offset:7px; text-decoration-thickness:2px; }
+.eco-header .eco-navigation > .eco-nav-access,
+.eco-header .account-menu-trigger { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:10px 17px; background:#193a4b; color:#f4d35e; border:2px solid #f4d35e; border-radius:50px; font:700 14px/1.3 Inter,system-ui,sans-serif; cursor:pointer; white-space:nowrap; text-decoration:none; }
+.eco-header .eco-navigation > .eco-nav-access:hover,
+.eco-header .account-menu-trigger:hover,
+.eco-header .account-menu[open] .account-menu-trigger { color:#193a4b; background:#f4d35e; transform:none; }
+.eco-header .account-menu { position:relative; flex:0 0 auto; }
+.eco-header .account-menu-trigger { list-style:none; }
+.eco-header .account-menu-trigger::-webkit-details-marker { display:none; }
+.eco-header .account-menu-trigger::marker { content:""; }
+.eco-header .account-menu-trigger:focus-visible,
+.eco-header .account-item:focus-visible { outline:3px solid #d5a51a; outline-offset:3px; }
+.eco-header .account-chevron { transition:transform .16s ease; }
+.eco-header .account-menu[open] .account-chevron { transform:rotate(180deg); }
+.eco-header .account-menu:not([open]) > .account-menu-panel { display:none; }
+.eco-header .account-menu-panel { position:absolute; top:calc(100% + 10px); right:0; width:254px; max-width:calc(100vw - 32px); padding:8px; border:1px solid #dce8df; border-radius:15px; background:#fff; color:#18352a; box-shadow:0 12px 36px rgba(20,43,35,.23); z-index:2100; }
+.eco-header .account-menu-heading { display:flex; align-items:center; gap:10px; padding:11px 10px 13px; border-bottom:1px solid #e4ebe6; }
+.eco-header .account-menu-heading > div { min-width:0; }
+.eco-header .account-menu-avatar { width:38px; height:38px; flex-shrink:0; display:grid; place-items:center; background:#e3f3e6; color:#205b35; border-radius:12px; }
+.eco-header .account-menu-heading strong { display:block; color:#18352a; font-size:13px; font-weight:800; line-height:1.35; overflow-wrap:anywhere; }
+.eco-header .account-menu-heading small { display:block; color:#536a5d; font-size:11px; margin-top:3px; }
+.eco-header .account-menu-links { padding:6px 0; }
+.eco-header .account-menu-panel .account-item { display:flex; align-items:center; gap:10px; padding:11px 10px; color:#205b35; border-radius:9px; font-size:13px; font-weight:700; text-decoration:none; line-height:1.4; }
+.eco-header .account-item svg { flex-shrink:0; }
+.eco-header .account-menu-panel .account-item:hover,
+.eco-header .account-menu-panel .account-item[aria-current="page"] { background:#eaf4ec; color:#174d32; text-decoration:none; }
+.eco-header .account-menu-bottom { padding-top:6px; border-top:1px solid #e4ebe6; }
+.eco-header .account-menu-panel .account-logout { color:#a03636; }
+.eco-header .account-menu-panel .account-logout:hover { color:#a03636; background:#fbe8e7; }
+
+@media(max-width:1050px) { .eco-header .eco-navigation { gap:8px 16px; justify-content:flex-start; } }
+@media(max-width:560px) { .eco-header .eco-navigation { width:100%; gap:6px 12px; } .eco-header .eco-navigation > .eco-nav-link { font-size:13px; } .eco-header .account-menu { margin-left:auto; } .eco-header .account-menu-trigger,.eco-header .eco-navigation > .eco-nav-access { padding:9px 13px; font-size:13px; } }
+@media(prefers-reduced-motion:reduce) { .eco-header .account-chevron { transition:none; } }

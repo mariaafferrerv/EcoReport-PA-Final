@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+$page = 'legal';
+$title = 'Legal';
+$eyebrow = 'Transparencia y uso responsable';
+$heading = 'Tu información y tu participación importan.';
+$intro = 'Política de privacidad y condiciones de uso de EcoReport PA, proyecto académico de la FISC de la Universidad Tecnológica de Panamá.';
+ob_start();
+?>
+<nav class="about-nav" aria-label="Contenido legal"><span>Consulta la información</span><a href="#privacidad">Privacidad</a><a href="#derechos">Tus datos</a><a href="#terminos">Condiciones de uso</a><a href="#alcance-legal">Alcance</a></nav>
+<section class="section" aria-labelledby="privacidad">
+    <h2 id="privacidad">Política de privacidad</h2>
+    <article class="panel"><h3>1. Información registrada</h3><ul><li>Cuenta: nombre, correo, fecha de registro y contraseña almacenada mediante hash.</li><li>Reportes: categoría, descripción, fotografía, coordenadas del punto seleccionado, fecha, estado de validación e identificador de quien reporta.</li><li>Sesión: una cookie de sesión de PHP permite mantener la autenticación y proteger los formularios.</li></ul></article>
+    <article class="panel"><h3>2. Finalidad y visibilidad</h3><p>Los datos permiten gestionar cuentas, revisar reportes y presentar observaciones aprobadas en el mapa. Los administradores autorizados pueden consultar los reportes y la información de cuenta necesaria para la moderación. Cada usuario puede consultar sus propios reportes y estados.</p><p>Los reportes aprobados muestran su categoría, descripción, fotografía, fecha y ubicación. El mapa público no muestra el correo ni el nombre registrado del autor. La revisión no garantiza que la descripción o la imagen carezcan de información identificable: evita incluir rostros, matrículas, direcciones particulares u otros datos personales innecesarios.</p></article>
+    <article class="panel"><h3>3. Ubicación y proveedores externos</h3><p>La plataforma solicita acceso a la ubicación del navegador para orientar el mapa. Si no está disponible, puede consultar servicios de ubicación aproximada por dirección IP (ipwho.is e ipapi.co). Puedes seleccionar manualmente un punto; la ubicación registrada en un reporte corresponde al punto seleccionado.</p><p>También se cargan mapas de OpenStreetMap, bibliotecas de Leaflet y fuentes web. Estos servicios pueden recibir datos técnicos de conexión, como la dirección IP. Consulta sus políticas de privacidad y controla los permisos de ubicación desde tu navegador.</p></article>
+    <article class="panel"><h3>4. Seguridad y acceso</h3><p>La aplicación utiliza contraseñas con hash, sesiones autenticadas, controles por rol y protección de formularios. Las fotografías de reportes no aprobados se consultan mediante una ruta que comprueba los permisos del solicitante. La protección requiere una configuración correcta del servidor; no constituye una garantía absoluta de seguridad.</p></article>
+    <article class="panel" id="derechos"><h3>5. Consulta y actualización de tus datos</h3><p>En Mi perfil puedes revisar y actualizar el nombre y el correo de tu cuenta, y cambiar tu contraseña con la contraseña actual. En Mis reportes puedes consultar el contenido y el estado de tus envíos.</p><p>El prototipo permite recuperación asistida de contraseñas mediante un código temporal y suspensión de cuentas ciudadanas por incumplimientos. No incluye todavía un procedimiento automatizado de eliminación de cuentas o datos ni un plazo de conservación aprobado. Antes de cualquier publicación abierta al público deberán definirse el responsable del tratamiento, el canal institucional de contacto y los procedimientos para solicitudes de acceso, corrección y eliminación.</p></article>
+</section>
+<section class="section" aria-labelledby="terminos">
+    <h2 id="terminos">Términos y condiciones de uso</h2>
+    <article class="panel"><h3>6. Uso responsable de la cuenta</h3><p>Mantén tus credenciales bajo tu control y no utilices cuentas ajenas. Envía información relacionada con situaciones ambientales de buena fe, sin suplantar identidades ni divulgar datos innecesarios de terceros.</p></article>
+    <article class="panel"><h3>7. Evidencias y participación</h3><ul><li>Describe observaciones reales, de manera clara y sin acusaciones no verificadas.</li><li>Utiliza fotografías propias o que tengas autorización para compartir.</li><li>Al enviar el reporte, autorizas la visualización de su contenido en el mapa si es aprobado, para la finalidad ambiental del proyecto.</li><li>No te expongas a peligros ni ingreses en propiedades o áreas restringidas para documentar una situación.</li></ul></article>
+    <article class="panel"><h3>8. Revisión y publicación</h3><p>Los reportes se registran como pendientes. La administración puede aprobarlos o rechazarlos. Solo los aprobados se muestran en el mapa público. La aprobación es una decisión de moderación, no una certificación oficial de los hechos ni de su resolución.</p></article>
+    <article class="panel" id="alcance-legal"><h3>9. Alcance del servicio</h3><p>EcoReport PA es un proyecto académico para visibilizar observaciones ambientales. No es un canal oficial de denuncias ni un servicio de emergencias. No atiende, resuelve o verifica la resolución de incidentes ni comunica automáticamente los reportes a las autoridades. Ante un peligro, comunícate con los servicios de emergencia o la autoridad correspondiente.</p><p>El seguimiento de incidentes atendidos se contempla únicamente como una posible mejora futura.</p></article>
+</section>
+<div class="notice"><p><strong>Contexto académico:</strong> estas condiciones describen la versión local del proyecto. Los datos institucionales de contacto, conservación y atención de solicitudes deberán ser aprobados antes de un despliegue público.</p></div>
+<div class="callout"><div><h2>Reporta de manera segura.</h2><p>Protege tu información y respeta la privacidad de las demás personas.</p></div><a href="../acerca/acerca.php#alcance" class="button">Conocer el alcance →</a></div>
+<?php
+$content = ob_get_clean();
+require __DIR__ . '/../shared/info-layout.php';

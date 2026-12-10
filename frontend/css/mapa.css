@@ -1,0 +1,127 @@
+/* Vista principal del mapa ambiental. Mantiene la identidad de EcoReport PA. */
+.eco-header {
+    position: sticky;
+    top: 0;
+    background: #23613e;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.eco-header::after { animation: none; display: none; }
+.eco-header__name .pa { color: #9fe5ac; }
+.eco-header a:focus-visible, .eco-header button:focus-visible, .map-workspace a:focus-visible, .map-workspace button:focus-visible {
+    outline: 3px solid #d5a51a;
+    outline-offset: 4px;
+}
+.map-workspace {
+    background: #f4f8f5;
+    color: #18352a;
+    padding: 32px clamp(20px, 4vw, 55px) 42px;
+}
+#mapa-container {
+    width: 100%;
+    max-width: 1450px;
+    height: auto;
+    margin: 0 auto;
+    scroll-margin-top: 100px;
+}
+.map-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.map-eyebrow {
+    color: #32634a;
+    font-size: 11px;
+    letter-spacing: .12em;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+.map-eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #438658; }
+.map-intro h1 { font-size: clamp(26px, 3vw, 38px); line-height: 1.16; letter-spacing: -.035em; margin: 0 0 8px; }
+.map-intro-text { color: #536a5d; font-size: 14px; line-height: 1.5; }
+.map-about { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #205b35; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(265px, 310px); align-items: start; gap: 20px; }
+.map-card, .map-panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(24, 53, 42, .07);
+}
+.map-card { overflow: hidden; position: relative; }
+.map-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; min-height: 54px; padding: 14px 18px; }
+.map-toolbar-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; }
+.map-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #338455; box-shadow: 0 0 0 4px #e0f0e5; }
+.map-toolbar-caption { color: #536a5d; font-size: 12px; font-weight: 500; }
+#mapa { width: 100%; height: clamp(400px, 61vh, 670px); z-index: 0; background: #e3ede5; }
+.map-caption { border-top: 1px solid #dce8df; padding: 12px 18px; font-size: 12px; color: #536a5d; line-height: 1.5; }
+.map-sidebar { display: flex; flex-direction: column; gap: 15px; }
+.map-panel { padding: 20px; }
+.map-panel-kicker { font-size: 10px; color: #32634a; letter-spacing: .11em; font-weight: 800; margin-bottom: 8px; }
+.map-panel h2 { font-size: 21px; letter-spacing: -.025em; color: #18352a; margin: 0 0 7px; line-height: 1.2; }
+.map-panel > p:not(.map-panel-kicker):not(.map-selection) { font-size: 13px; color: #536a5d; line-height: 1.55; margin: 0; }
+.map-steps { list-style: none; margin: 18px 0; display: grid; gap: 13px; padding: 0; }
+.map-steps li { display: flex; gap: 10px; align-items: flex-start; }
+.map-steps li > span { display: grid; place-items: center; background: #e5f1e8; color: #205b35; font-size: 12px; font-weight: 800; width: 27px; height: 27px; border-radius: 50%; flex-shrink: 0; }
+.map-steps strong { display: block; font-size: 13px; color: #18352a; margin-bottom: 2px; }
+.map-steps small { display: block; color: #536a5d; font-size: 12px; line-height: 1.4; }
+.map-selection { font-size: 12px; line-height: 1.45; padding: 10px 12px; border-radius: 9px; background: #f1f5f2; color: #536a5d; margin-bottom: 12px; overflow-wrap: anywhere; }
+.map-selection.is-selected { background: #e1f2e5; color: #205b35; }
+.map-action { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #193a4b; background: #f4d35e; border: 0; border-radius: 10px; padding: 13px 15px; font: 800 14px Inter, sans-serif; text-decoration: none; cursor: pointer; margin-top: 12px; }
+.map-action:hover { background: #eac64d; }
+.map-legend h2 { font-size: 17px; }
+.map-legend ul { list-style: none; margin: 13px 0 0; padding: 0; display: grid; gap: 9px; }
+.map-legend li { display: flex; align-items: center; gap: 10px; color: #354d40; font-size: 13px; }
+.map-swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); flex-shrink: 0; }
+.map-swatch--basura { background: #8b5a2b; }
+.map-swatch--aire { background: #72c9e8; }
+.map-swatch--agua { background: #0757c8; }
+.map-swatch--otra { background: #8b5cf6; }
+.boton-ubicacion { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid rgba(0,0,0,.2); border-radius: 5px; background: white; color: #205b35; font-size: 22px; cursor: pointer; line-height: 1; }
+.boton-ubicacion:hover { background: #e5f1e8; }
+.estado-mapa { max-width: min(280px, 55vw); padding: 10px 13px; border: 1px solid #dce8df; border-radius: 10px; background: #fff; color: #18352a; box-shadow: 0 3px 10px #0002; font: 600 12px/1.5 Inter, sans-serif; }
+@media (max-width: 1050px) {
+    .eco-header { padding: 12px 24px; gap: 12px; flex-wrap: wrap; }
+    .eco-header__nav { gap: 12px 18px; flex-wrap: wrap; justify-content: flex-start; flex-shrink: 1; }
+}
+@media (max-width: 850px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .map-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    #mapa { height: clamp(350px, 57vh, 540px); }
+    .eco-footer__content { flex-wrap: wrap; gap: 30px; }
+    .eco-footer__links { flex-wrap: wrap; gap: 30px; }
+}
+@media (max-width: 560px) {
+    .eco-header { position: relative; padding: 10px 16px; }
+    .eco-header__brand { flex-basis: 100%; }
+    .eco-header__nav { width: 100%; gap: 7px 12px; }
+    .eco-header__nav a:not(.eco-header__access) { font-size: 13px; }
+    .eco-header__access { padding: 9px 14px; }
+    #mapa-container { scroll-margin-top: 12px; }
+    .map-workspace { padding: 22px 14px 28px; }
+    .map-intro { gap: 4px; margin-bottom: 15px; }
+    .map-sidebar { grid-template-columns: 1fr; }
+    .map-panel { padding: 16px; }
+    #mapa { height: clamp(320px, 54vh, 470px); }
+    .eco-footer { padding: 30px 20px 18px; }
+    .eco-footer__bottom { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .report-marker:before, .report-marker:after { animation: none; }
+}
+
+/* Vista administrativa del mapa */
+.eco-header [hidden] { display: none !important; }
+.map-admin-footer { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; justify-content:center; padding:20px; background:#193a4b; color:#d4e0e9; font-size:13px; }
+.map-admin-footer span { font-weight:700; }
+.map-admin-footer a { color:#f4d35e; text-underline-offset:4px; }
+
+.user-menu__dropdown .account-menu-link{color:#205b35}.user-menu__dropdown .account-menu-link:hover{background:#eaf4ec}
+.map-filter-panel h2{font-size:17px}.map-filter-form{display:grid;gap:9px;margin-top:13px}.map-filter-form label{font-size:12px;font-weight:700;color:#375547;display:grid;gap:4px}.map-filter-form input,.map-filter-form select{width:100%;min-width:0;font:13px Inter,sans-serif;padding:8px;border:1px solid #d7e3da;border-radius:8px;color:#18352a;background:#fff}.map-filter-actions{display:flex;gap:8px}.map-filter-actions button{flex:1;border:1px solid #23613e;padding:8px;border-radius:8px;font:700 12px Inter,sans-serif;color:#fff;background:#23613e;cursor:pointer}.map-filter-actions button[type=reset]{color:#23613e;background:#fff}.map-filter-form #map-filter-status{font-size:12px;color:#536a5d;margin:0;line-height:1.4}
