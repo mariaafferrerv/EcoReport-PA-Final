@@ -10,7 +10,7 @@ $error = '';
 $activeTab = 'login';
 
 try {
-    require_once __DIR__ . '/../../../config/database.php';
+    require_once __DIR__ . '/../../../config/connection.php';
 
     if (!isset($conexion) || !$conexion instanceof PDO) {
         throw new RuntimeException('No se encontró la conexión PDO $conexion.');

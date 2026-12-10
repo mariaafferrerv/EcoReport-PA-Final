@@ -56,3 +56,12 @@ Ejecutar desde la raíz: `C:\xampp\php\php.exe tests\verificar.php`. Registrar e
 
 ## Límites conocidos
 La resolución de incidentes está fuera de alcance. El contorno geográfico es una referencia terrestre de Thematic Mapping vía mledoze/countries; no es cartografía oficial ni marítima. Las fotografías que ya estaban versionadas requieren revisión separada antes de una publicación pública. La política de privacidad requiere definir responsable y canal institucional antes de publicar.
+
+## Configuración mediante .env
+
+| ID | Prueba | Resultado esperado |
+|---|---|---|
+| P42 | Copiar .env.example a .env e iniciar sesión con MySQL activo | Se utiliza la configuración de .env. |
+| P43 | Solicitar .env y .env.example por HTTP | Apache devuelve 403 o 404, nunca el contenido. |
+| P44 | Verificar Git con .env presente | El archivo local está ignorado; solo se comparte .env.example. |
+| P45 | Ejecutar tests/entorno.php | Las pruebas sintéticas del lector y de precedencia son satisfactorias. |

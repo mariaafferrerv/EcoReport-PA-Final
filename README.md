@@ -7,20 +7,25 @@ Proyecto académico de Ingeniería de Software, FISC, UTP.
 2. Clona el proyecto en C:\xampp\htdocs\EcoReport.
 3. **Instalación nueva:** importa `database/instalacion.sql` desde phpMyAdmin.
 4. **Instalación existente:** respalda la base e importa únicamente `database/mejoras.sql`. Es no destructivo y puede repetirse.
-5. Si falta `config/database.php`, copia el archivo de ejemplo con `Copy-Item .\config\database.example.php .\config\database.php`. No reemplaces la configuración de una instalación existente. No publiques credenciales reales. El ejemplo equivale al siguiente código.
+5. Desde la raíz del proyecto, crea el archivo local .env si aún no existe (PowerShell):
 
-```php
-<?php
-$host = getenv('ECOREPORT_DB_HOST') ?: 'localhost';
-$dbname = getenv('ECOREPORT_DB_NAME') ?: 'ecoreport';
-$username = getenv('ECOREPORT_DB_USER') ?: 'root';
-$password = getenv('ECOREPORT_DB_PASSWORD');
-$password = $password === false ? '' : $password;
-$conexion = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4",$username,$password,[
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
-```
+~~~powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+~~~
+
+Abre .env y ajusta estos valores según MySQL. Para XAMPP local por defecto:
+
+~~~dotenv
+ECOREPORT_DB_HOST=localhost
+ECOREPORT_DB_PORT=3306
+ECOREPORT_DB_NAME=ecoreport
+ECOREPORT_DB_USER=root
+ECOREPORT_DB_PASSWORD=
+~~~
+
+No subas .env ni credenciales reales. El lector PHP en config/env.php admite comentarios, valores vacíos y valores entre comillas simples o dobles (sin expansión de variables ni secuencias de escape). Si un valor contiene espacios o un numeral, ponlo entre comillas que no aparezcan dentro del valor. Las variables de entorno del servidor tienen prioridad. Si no existe .env ni variables del servidor, se respeta config/database.php de una instalación anterior si existe; en caso contrario se usan los valores locales del ejemplo. No es necesario crear ni modificar database.php en instalaciones nuevas.
+
+Apache debe respetar los archivos .htaccess de la raíz y config/ para impedir descargar .env y acceder directamente a la configuración. Verifica que http://localhost/EcoReport-PA-Final/.env.example devuelva 403 (o 404 si el servidor oculta el archivo). Si se sirve con 200, corrige la configuración de Apache antes de usar datos sensibles.
 
 6. Permite escritura en `frontend/storage/reportes` y comprueba que Apache aplique su .htaccess. Las fotos se sirven mediante `frontend/pages/reports/foto.php`, no por URL directa.
 
@@ -68,6 +73,10 @@ El script crea registros sintéticos, comprueba el acceso a fotos, la autorizaci
 
 ## Entrega independiente
 
-Conservar el nuevo repositorio privado, por las identificaciones académicas de Equipo. Copiar únicamente archivos de la versión final, sin .git, credenciales, exportaciones de la base ni fotos subidas. EcoReport se originó en el proyecto colaborativo de raulmedinaep y las mejoras de mariaafferrerv, con las contribuciones del equipo indicado en la aplicación. La base se instala con database/instalacion.sql; el config se crea a partir de config/database.example.php. La URL usa el nombre real de la carpeta dentro de htdocs.
+Conservar el nuevo repositorio privado, por las identificaciones académicas de Equipo. Copiar únicamente archivos de la versión final, sin .git, credenciales, exportaciones de la base ni fotos subidas. EcoReport se originó en el proyecto colaborativo de raulmedinaep y las mejoras de mariaafferrerv, con las contribuciones del equipo indicado en la aplicación. La base se instala con database/instalacion.sql; la configuración local se crea copiando .env.example a .env. La URL usa el nombre real de la carpeta dentro de htdocs.
 
 Con Node.js, ejecutar `node tests/frontend.cjs` para verificar los componentes JavaScript con datos y DOM simulados. Los resultados registrados y los límites de las pruebas están en `tests/RESULTADOS.md`.
+
+## Pruebas de configuración
+
+Ejecutar `php tests/entorno.php` para revisar el lector .env con valores sintéticos, precedencia, contraseñas vacías y validación de datos. El verificador general incluye estas pruebas. Comprobar por HTTP que .env y .env.example no son accesibles, y luego iniciar sesión en la aplicación. Las pruebas de PHP no sustituyen la comprobación de Apache/MySQL.

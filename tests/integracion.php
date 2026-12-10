@@ -5,7 +5,7 @@ if(!extension_loaded('curl')){fwrite(STDERR,"Habilita la extensión curl de PHP.
 $base=rtrim($argv[1]??'http://localhost/EcoReport/frontend/pages','/');
 $url=parse_url($base);
 if(!is_array($url)||($url['scheme']??'')!=='http'||!in_array($url['host']??'',['localhost','127.0.0.1'],true)||isset($url['user'])||isset($url['pass'])||isset($url['query'])||isset($url['fragment'])){fwrite(STDERR,"Usa exclusivamente la instalación local de pruebas.\n");exit(1);}
-require_once __DIR__.'/../config/database.php';
+require_once __DIR__.'/../config/connection.php';
 require_once __DIR__.'/../frontend/pages/shared/security.php';
 $conexion->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 $token=bin2hex(random_bytes(7));

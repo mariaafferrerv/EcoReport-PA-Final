@@ -2,7 +2,7 @@
 declare(strict_types=1);
 session_start();
 if (!isset($_SESSION['user_id'])) { header('Location: ../login/login.php'); exit; }
-require_once __DIR__ . '/../../../config/database.php';
+require_once __DIR__ . '/../../../config/connection.php';
 require_once __DIR__ . '/../shared/security.php';
 if(!ecoSessionAccount($conexion)){ecoClearSession();header('Location: ../login/login.php');exit;}
 $check = $conexion->prepare('SELECT nombre,rol FROM usuarios WHERE id = ? LIMIT 1');

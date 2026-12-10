@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: ../login/login.php');
     exit;
 }
-require_once __DIR__ . '/../../../config/database.php';
+require_once __DIR__ . '/../../../config/connection.php';
 require_once __DIR__ . '/../shared/security.php';
 if(!ecoSessionAccount($conexion)){ecoClearSession();header('Location: ../login/login.php');exit;}
 $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

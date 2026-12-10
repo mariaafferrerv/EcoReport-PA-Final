@@ -52,7 +52,7 @@ if (!isset($extensiones[$mime]) || @getimagesize($foto['tmp_name']) === false) {
 }
 
 try {
-    require_once __DIR__ . '/../../../config/database.php';
+    require_once __DIR__ . '/../../../config/connection.php';
     require_once __DIR__ . '/../shared/security.php';
     if(!ecoSessionAccount($conexion)){ecoClearSession();volverCon('error','Tu sesión ya no está activa.');}
     $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

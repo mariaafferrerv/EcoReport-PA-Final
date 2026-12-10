@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
-// Copiar a config/database.php. Ejemplo para XAMPP local.
+// Ejemplo anterior para instalaciones que aún usan config/database.php.
+// Las instalaciones nuevas usan .env y config/connection.php.
 $host = getenv('ECOREPORT_DB_HOST') ?: 'localhost';
 $dbname = getenv('ECOREPORT_DB_NAME') ?: 'ecoreport';
 $username = getenv('ECOREPORT_DB_USER') ?: 'root';

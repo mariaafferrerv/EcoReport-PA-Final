@@ -12,14 +12,26 @@ foreach ($files as $file) {
     passthru($command, $status);
     if ($status !== 0) $failed++;
 }
-$required = ['frontend/pages/usuario/perfil.php','frontend/pages/usuario/reportes.php','frontend/pages/admin/usuarios.php','frontend/pages/reports/foto.php','frontend/storage/reportes/.htaccess','frontend/css/mapa.css','frontend/css/informacion.css','database/mejoras.sql','database/instalacion.sql','frontend/data/panama.geojson','frontend/pages/shared/security.php','frontend/pages/shared/moderation.php','tests/unitarias.php','tests/integracion.php'];
+$required = ['.env.example','.htaccess','config/.htaccess','config/env.php','config/connection.php','tests/entorno.php','frontend/pages/usuario/perfil.php','frontend/pages/usuario/reportes.php','frontend/pages/admin/usuarios.php','frontend/pages/reports/foto.php','frontend/storage/reportes/.htaccess','frontend/css/mapa.css','frontend/css/informacion.css','database/mejoras.sql','database/instalacion.sql','frontend/data/panama.geojson','frontend/pages/shared/security.php','frontend/pages/shared/moderation.php','tests/unitarias.php','tests/integracion.php'];
 foreach ($required as $path) {
     if (!is_file($root . '/' . $path)) { echo "Falta: $path\n"; $failed++; }
 }
 foreach (['pdo_mysql','mbstring','fileinfo','session'] as $extension) {
     if (!extension_loaded($extension)) { echo "Extensión PHP faltante: $extension\n"; $failed++; }
 }
-if (!is_file($root . '/config/database.php')) { echo "Falta configuración local: config/database.php\n"; $failed++; }
+foreach (['config/env.php','config/connection.php','tests/entorno.php'] as $path) {
+    if (!is_file($root . '/' . $path)) continue;
+    $total++;
+    passthru(escapeshellarg(PHP_BINARY) . ' -l ' . escapeshellarg($root . '/' . $path), $status);
+    if ($status !== 0) $failed++;
+}
+if (!is_file($root . '/.env') && !is_file($root . '/config/database.php')) {
+    echo "No hay .env local; se usarán las variables del servidor o los valores de XAMPP.\n";
+}
+if ($failed === 0) {
+    passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/entorno.php'), $envStatus);
+    if ($envStatus !== 0) $failed++;
+}
 if($failed===0){
     passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/unitarias.php'),$unitStatus);
     if($unitStatus!==0)$failed++;
